@@ -203,7 +203,7 @@ def process_request(user_message, conversation_history=None):
     context = f"\n[Current time: {now.strftime('%A, %B %d, %Y at %I:%M %p %Z')}]"
 
     response = client.messages.create(
-        model="claude-sonnet-4-5-20250514",
+        model="claude-sonnet-4-6",
         max_tokens=2048,
         system=SYSTEM_PROMPT + context,
         tools=TOOLS,
@@ -230,7 +230,7 @@ def process_request(user_message, conversation_history=None):
         messages.append({"role": "user", "content": tool_results})
 
         response = client.messages.create(
-            model="claude-sonnet-4-5-20250514",
+            model="claude-sonnet-4-6",
             max_tokens=2048,
             system=SYSTEM_PROMPT + context,
             tools=TOOLS,
